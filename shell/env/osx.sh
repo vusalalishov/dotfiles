@@ -16,8 +16,7 @@ export PATH="/Users/vusal.alishov/projects/go/k9s/execs:$PATH"
 export PATH="/Users/vusal.alishov/projects/go/helm/bin:$PATH"
 export PATH="/Users/vusal.alishov/projects/go/stern/dist:$PATH"
 export PATH="/Users/vusal.alishov/projects/go/trdsql:$PATH"
-
-export GOBIN="/usr/local/bin"
+export PATH="/Users/vusal.alishov/flutter_sdk/flutter/bin:$PATH"
 
 export LDFLAGS="-L/usr/local/opt/openssl@3/lib"
 export CPPFLAGS="-I/usr/local/opt/openssl@3/include"
@@ -30,3 +29,6 @@ export GRPC_PYTHON_BUILD_SYSTEM_ZLIB=1
 export PATH="$HOME/.local/bin:$PATH"
 
 export LDFLAGS="-L/usr/local/opt/avr-gcc@8/lib"
+
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/platform-tools"

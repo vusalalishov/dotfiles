@@ -22,7 +22,7 @@ if _has kubectl; then
   alias ks-admin='k9s'
 fi
 
-alias l='ls -latGhFiT'
+alias l='ls -latGhFi'
 
 alias dockviz="docker run -it --rm -v /var/run/docker.sock:/var/run/docker.sock nate/dockviz"
 alias grep="grep -i"
@@ -54,3 +54,5 @@ alias http-server='python -m http.server'
 
 alias e='nvim'
 alias r='nvim -R'
+
+alias tf=terraform
