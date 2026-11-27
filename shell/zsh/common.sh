@@ -120,6 +120,35 @@ function for-each() {
   for num (${(f)items}) echo $num
 }
 
+# fg - with 0/1 jobs behave like builtin fg; with 2+ jobs pick one via fzf
+fg() {
+  # explicit target (e.g. `fg %2`, `fg vim`) -> pass through untouched
+  if (( $# )); then
+    builtin fg "$@"
+    return
+  fi
+
+  # jobtexts/jobstates are the live job table in *this* shell; `jobs` inside
+  # $(...) runs in a subshell with an empty job table, so read the arrays here.
+  zmodload -F zsh/parameter p:jobstates p:jobtexts 2>/dev/null
+
+  # 0 or 1 job, or no fzf -> normal behaviour
+  if (( ${#jobstates} <= 1 )) || ! _has fzf; then
+    builtin fg
+    return
+  fi
+
+  # 2+ jobs -> fzf picker, built from the arrays (numeric key order)
+  local key sel jobid
+  local -a entries
+  for key in ${(onk)jobstates}; do
+    entries+=("[$key] ${jobstates[$key]%%:*} ${jobtexts[$key]}")
+  done
+  sel=$(printf '%s\n' "${entries[@]}" | fzf +m --prompt='fg> ' --height=40% --reverse) || return
+  jobid=${${sel%%]*}#\[}           # "[2] suspended vim" -> "2"
+  [[ -n $jobid ]] && builtin fg %$jobid
+}
+
 
 
 

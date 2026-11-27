@@ -3,7 +3,10 @@ k9s:
   # Enable periodic refresh of resource browser windows. Default false
   liveViewAutoRefresh: false
   # The path to screen dump. Default: '%temp_dir%/k9s-screens-%username%' (k9s info)
-  screenDumpDir: '%temp_dir%/k9s-screens-%username%'
+  # NOTE: k9s does NOT expand the %temp_dir%/%username% placeholders when set
+  # explicitly here -- it treats them literally and creates a relative
+  # `./%temp_dir%/...` dir in the cwd. Use a real absolute path instead.
+  screenDumpDir: /tmp/k9s-screens-vusal.alishov
   # Represents ui poll intervals in seconds. Default 2secs
   refreshRate: 2
   # Overrides the default k8s api server requests timeout. Defaults 120s

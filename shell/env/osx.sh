@@ -32,3 +32,4 @@ export LDFLAGS="-L/usr/local/opt/avr-gcc@8/lib"
 
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export PATH="$PATH:$ANDROID_HOME/platform-tools"
+export PATH="$PATH:$HOME/tools/npm/node_modules/bin"

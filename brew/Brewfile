@@ -1,0 +1,14 @@
+tap "atlassian/homebrew-acli"
+tap "anomalyco/tap"
+
+brew "node"
+brew "acli"
+brew "rtk"
+brew "yamllint"
+brew "anomalyco/tap/opencode"
+brew "go"
+brew "gopls"
+brew "mise"
+brew "skopeo"
+
+cask "claude-code"

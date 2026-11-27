@@ -1,19 +1,56 @@
 let mapleader = " "
 
 set NERDTree
+set visualbell
+set noerrorbells
+set hlsearch
+set incsearch
+set surround    " cs"' to change surrounding quotes, ds" to delete, ys to add
+set commentary  " gc to toggle comments
 
 nnoremap <C-j> 10j
 nnoremap <C-k> 10k
+nnoremap <C-o> <C-o>
+nnoremap <C-i> <C-i>
+nnoremap * *N
+nnoremap n <Esc>n
+nnoremap N <Esc>N
+nnoremap <Esc><Esc> :nohlsearch<CR>
+
+map <leader>e <Action>(ShowErrorDescription)
+map <C-d> <Action>(FileStructurePopup)
 
 nmap ff <action>(GotoFile)
 nmap ss <action>(SaveAll)
 nmap <C-s> <action>(GotoSymbol)
 nmap <C-g> <action>(SearchEverywhere)
+vmap <C-g> <action>(SearchEverywhere)
 nmap <C-f> <action>(ReformatCode)
+vmap <C-f> <action>(ReformatCode)
 nmap <leader>r <action>(RenameElement)
 nmap <C-u> <action>(RunMenu)
 
-nmap <leader>ff :NERDTreeFind<CR>
+nmap <C-a> <Action>(ShowIntentionActions)
+vmap <C-a> <Action>(ShowIntentionActions)
+
 
 nmap <leader>p "*p
 vmap <leader>y "*y
+
+nmap <leader>q <Action>(Unsplit)
+nmap <leader>k <Action>(ParameterInfo)
+
+
+nmap gd <Action>(GotoDeclaration)
+nmap gi <Action>(GotoImplementation)
+nmap gr <Action>(FindUsages)
+nmap gu <Action>(GotoSuperMethod)
+nmap <leader>t <Action>(GotoTest)
+
+nmap <leader>a <Action>(ShowIntentionActions)
+vmap <leader>a <Action>(ShowIntentionActions)
+nmap <leader>d <Action>(SafeDelete)
+nmap <leader>f <Action>(QuickJavaDoc)
+
+nmap ]d <Action>(GotoNextError)
+nmap [d <Action>(GotoPreviousError)

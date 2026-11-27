@@ -10,11 +10,11 @@
     "bindings": {
       "f f": "file_finder::Toggle",
       "f o": "project_panel::ToggleFocus",
-      "J": [
+      "ctrl-j": [
         "workspace::SendKeystrokes",
         "9 j"
       ],
-      "K": [
+      "ctrl-k": [
         "workspace::SendKeystrokes",
         "9 k"
       ],

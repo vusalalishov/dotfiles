@@ -1,4 +1,3 @@
-
 vim.o.signcolumn = "yes" -- avoid the editor section jumping around when switching to the insert mode
 
 -- Better search

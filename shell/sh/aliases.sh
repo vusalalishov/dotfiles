@@ -12,8 +12,6 @@ if _has kubectl; then
   alias kg='kubectl get'
   alias kgp='kubectl get pods'
   alias kgs='kubectl get svc'
-  alias kl='kubectl logs'
-  alias kv='kubectl describe'
   alias kpf='kubectl port-forward'
   alias kgc='kubectl config get-contexts'
   alias kuc='kubectl config use-context $(kubectl config get-contexts -o name | fzf)'
@@ -25,7 +23,7 @@ fi
 alias l='ls -latGhFi'
 
 alias dockviz="docker run -it --rm -v /var/run/docker.sock:/var/run/docker.sock nate/dockviz"
-alias grep="grep -i"
+alias grep="grep -i --color"
 
 alias gp='cd $(find  ~/projects -maxdepth 3 -type d | fzf)'
 alias gl='git log --graph --oneline --decorate --all'
@@ -41,7 +39,8 @@ alias gdca='g diff --cached'
 alias gpush='git push --set-upstream origin $(git branch --show-current)'
 alias gpull='git pull origin $(git branch --show-current)'
 alias gc='g commit --signoff -m'
-alias gignore='vim .git/info/exclude'
+alias gignore='e .git/info/exclude'
+alias gattr='e .git/info/attributes'
 
 alias arm="env /usr/bin/arch -arm64 /bin/zsh --login"
 alias intel="env /usr/bin/arch -x86_64 /bin/zsh --login"
@@ -49,10 +48,12 @@ alias intel="env /usr/bin/arch -x86_64 /bin/zsh --login"
 alias n='lima nerdctl'
 alias mp='multipass'
 alias db='devbox'
+alias dc='docker-compose'
 
 alias http-server='python -m http.server'
 
 alias e='nvim'
 alias r='nvim -R'
+alias ai='agy'
 
 alias tf=terraform
